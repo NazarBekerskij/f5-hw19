@@ -1,0 +1,79 @@
+.searchbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background-color: #3f51b5;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.form {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 600px;
+  background-color: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  transition: box-shadow 250ms ease;
+}
+
+.form:focus-within {
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.4);
+}
+
+.button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0 20px;
+  height: 48px;
+  border: none;
+  background-color: #f1f3f9;
+  cursor: pointer;
+  transition: background-color 250ms ease;
+}
+
+.button:hover {
+  background-color: #dce1f5;
+}
+
+.buttonLabel {
+  font-size: 16px;
+  font-weight: 600;
+  color: #3f51b5;
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  padding: 0 16px;
+  height: 48px;
+  border: none;
+  outline: none;
+  font-size: 16px;
+  color: #212121;
+  background-color: transparent;
+}
+
+.input::placeholder {
+  color: #9ca3af;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #f5f6fa;
+}
+
+button,
+input {
+  font-family: inherit;
+}

@@ -1,0 +1,12 @@
+.gallery-item {
+  overflow: hidden;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 15%);
+}
+
+.gallery-item img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
