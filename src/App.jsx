@@ -9,12 +9,26 @@ import Loader from "./components/Loader/Loader";
 import Modal from "./components/Modal/Modal";
 
 function App() {
-  const { images, selectedImage, setSelectedImage, isLoader, error } =
-    useContext(ImagesContext);
+const {
+  images,
+  selectedImage,
+  setSelectedImage,
+  isLoader,
+  error,
+  setQuery,
+  setPage,
+} = useContext(ImagesContext);
+
+
+  const handleSearch = (value) => {
+    setQuery(value);
+    setPage(1);
+  };
+
 
   return (
     <>
-      <SearchBar />
+      <SearchBar onSubmit={handleSearch}/>
 
       {error && <p>{error}</p>}
 
