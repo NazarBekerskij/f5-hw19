@@ -15,20 +15,14 @@ const {
   setSelectedImage,
   isLoader,
   error,
-  setQuery,
-  setPage,
 } = useContext(ImagesContext);
 
 
-  const handleSearch = (value) => {
-    setQuery(value);
-    setPage(1);
-  };
 
 
   return (
     <>
-      <SearchBar onSubmit={handleSearch}/>
+      <SearchBar/>
 
       {error && <p>{error}</p>}
 

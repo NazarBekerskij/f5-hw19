@@ -1,42 +1,51 @@
-import { createContext, useState, useEffect } from "react";
-import { getImages } from "../services/pixabayApi";
+import { createContext, useState } from "react";
 
 export const ImagesContext = createContext(null);
 
-export const ImagesProvider = ({children}) => {
-
-  const [images, setImages] = useState([])
-
+export const ImagesProvider = ({ children }) => {
+  const [images, setImages] = useState([]);
   const [query, setQuery] = useState("");
   const [page, setPage] = useState(1);
   const [isLoader, setIsLoader] = useState(false);
   const [error, setError] = useState(null);
   const [selectedImage, setSelectedImage] = useState(null);
 
+  const searchImages = async (searchQuery) => {
+    setIsLoader(true);
+    setError(null);
+    setImages([]);
+    setQuery(searchQuery);
+    setPage(1);
 
-  useEffect(() => {
-  if (!query) return;
-
-  const fetchImages = async () => {
     try {
-      setIsLoader(true);
-      setError(null);
+      const API_KEY = import.meta.env.VITE_API_KEY;
 
-      const data = await getImages(query, page);
+      const params = new URLSearchParams({
+        key: API_KEY,
+        q: searchQuery,
+        page: 1,
+        image_type: "photo",
+        orientation: "horizontal",
+        per_page: 12,
+      });
 
-      setImages((prev) =>
-        page === 1 ? data.hits : [...prev, ...data.hits]
+      const res = await fetch(
+        `https://pixabay.com/api/?${params}`
       );
+
+      if (!res.ok) {
+        throw new Error("Помилка завантаження зображень");
+      }
+
+      const data = await res.json();
+
+      setImages(data.hits);
     } catch (error) {
       setError(error.message);
     } finally {
       setIsLoader(false);
     }
   };
-
-  fetchImages();
-}, [query, page]);
-
 
   return (
     <ImagesContext.Provider
@@ -53,9 +62,10 @@ export const ImagesProvider = ({children}) => {
         setError,
         selectedImage,
         setSelectedImage,
+        searchImages,
       }}
     >
       {children}
     </ImagesContext.Provider>
   );
-}
+};

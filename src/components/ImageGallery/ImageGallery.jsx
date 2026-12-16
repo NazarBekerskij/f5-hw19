@@ -11,4 +11,4 @@ function ImageGallery({ images }) {
   );
 }
 
-export default ImageGallery;    
+export default ImageGallery;

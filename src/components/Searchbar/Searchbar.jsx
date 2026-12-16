@@ -1,18 +1,21 @@
 import "./Searchbar.css";
 
-import {useState } from "react";
+import {useState, useContext } from "react";
+import { ImagesContext } from "../../context/imageContext";
 
 
-function SearchBar({onSubmit}) {
+function SearchBar() {
 
 const [value, setValue] = useState("")
+
+ const { searchImages } = useContext(ImagesContext);
 
  const handleSubmit = (e) => {
     e.preventDefault();
 
     if(!value.trim())return;
 
-    onSubmit(value.trim())
+      searchImages(value.trim());
     setValue("")
   } 
 
