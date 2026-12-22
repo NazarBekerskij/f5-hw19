@@ -1,12 +1,14 @@
 import "./Modal.css";
-import { useEffect } from "react";
+import { useEffect, useContext } from "react";
+import { ImagesContext } from "../../context/imageContext";
 
-function Modal({ image, onClose }) {
+function Modal() {
+  const { selectedImage, setSelectedImage } = useContext(ImagesContext);
 
   useEffect(() => {
     const handleEscClose = (evt) => {
       if (evt.code === "Escape") {
-        onClose();
+        setSelectedImage(null);
       }
     };
 
@@ -15,20 +17,18 @@ function Modal({ image, onClose }) {
     return () => {
       window.removeEventListener("keydown", handleEscClose);
     };
-  }, [onClose]);
-
+  }, [setSelectedImage]);
 
   const handleBackdropClick = (e) => {
     if (e.target === e.currentTarget) {
-      onClose();
+      setSelectedImage(null);
     }
   };
-  
 
   return (
     <div className="overlay" onClick={handleBackdropClick}>
       <div className="modal">
-        <img src={image} alt="" />
+        <img src={selectedImage} alt="" />
       </div>
     </div>
   );

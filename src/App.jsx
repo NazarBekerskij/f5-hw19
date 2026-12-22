@@ -1,42 +1,25 @@
 import "./App.css";
-import { useContext } from "react";
+import { useContext, useCallback } from "react";
 import { ImagesContext } from "./context/imageContext";
 
 import SearchBar from "./components/Searchbar/Searchbar";
 import ImageGallery from "./components/ImageGallery/ImageGallery";
-import Button from "./components/Button/Button";
-import Loader from "./components/Loader/Loader";
 import Modal from "./components/Modal/Modal";
 
 function App() {
-const {
-  images,
-  selectedImage,
-  setSelectedImage,
-  isLoader,
-  error,
-} = useContext(ImagesContext);
+  const { selectedImage, setSelectedImage } = useContext(ImagesContext);
 
-
-
+  const handleClose = useCallback(() => {
+    setSelectedImage(null);
+  }, [setSelectedImage]);
 
   return (
     <>
-      <SearchBar/>
-
-      {error && <p>{error}</p>}
-
-      <ImageGallery images={images} />
-
-      {isLoader && <Loader />}
-
-      {images.length > 0 && !isLoader && <Button />}
+      <SearchBar />
+      <ImageGallery />
 
       {selectedImage && (
-        <Modal
-          image={selectedImage}
-          onClose={() => setSelectedImage(null)}
-        />
+        <Modal image={selectedImage} onClose={handleClose} />
       )}
     </>
   );
